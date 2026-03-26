@@ -24,11 +24,6 @@ find_package(gflags REQUIRED)
 # find_package(xmlrpcpp REQUIRED)  # ROS1-only, not needed in ROS2
 
 ##########
-# GTESTS #
-##########
-#TODO
-
-##########
 # EXPORT #
 ##########
 install(DIRECTORY "include"
@@ -41,5 +36,36 @@ install(DIRECTORY include/
 ament_export_include_directories(
   include
 )
+
+# Tests
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  find_package(minkindr REQUIRED)
+
+  ament_add_gtest(kindr_msg_test test/kindr_msg_test.cc)
+  target_include_directories(kindr_msg_test PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${EIGEN3_INCLUDE_DIR}
+  )
+  ament_target_dependencies(kindr_msg_test
+    geometry_msgs
+    tf2
+    tf2_eigen
+    minkindr
+  )
+  target_link_libraries(kindr_msg_test glog gflags)
+
+  ament_add_gtest(kindr_tf_test test/kindr_tf_test.cc)
+  target_include_directories(kindr_tf_test PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${EIGEN3_INCLUDE_DIR}
+  )
+  ament_target_dependencies(kindr_tf_test
+    tf2
+    tf2_eigen
+    minkindr
+  )
+  target_link_libraries(kindr_tf_test glog gflags)
+endif()
 
 ament_package()
