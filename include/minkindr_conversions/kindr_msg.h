@@ -41,7 +41,7 @@ template <typename Scalar>
 void quaternionKindrToMsg(const Eigen::Quaternion<Scalar> &kindr,
                           geometry_msgs::msg::Quaternion *msg) {
   CHECK_NOTNULL(msg);
-  tf2::fromMsg(kindr, *msg);
+  *msg = tf2::toMsg(kindr);
 }
 
 template <typename Scalar>
@@ -61,7 +61,7 @@ void rotationKindr2DToMsg(const Eigen::Rotation2D<Scalar> &kindr,
       kindr::minimal::AngleAxisTemplate<Scalar>(
           kindr.angle(), static_cast<Scalar>(0.0), static_cast<Scalar>(0.0),
           static_cast<Scalar>(1.0)));
-  tf2::fromMsg(quat.toImplementation(), *msg);
+  *msg = tf2::toMsg(quat.toImplementation());
 }
 
 template <typename Scalar>
