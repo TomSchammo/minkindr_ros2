@@ -21,7 +21,7 @@ find_package(tf2 REQUIRED)
 find_package(tf2_eigen REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(gflags REQUIRED)
-find_package(xmlrpcpp REQUIRED)
+# find_package(xmlrpcpp REQUIRED)  # ROS1-only, not needed in ROS2
 
 ##########
 # GTESTS #
