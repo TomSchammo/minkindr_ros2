@@ -8,11 +8,12 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>eigen_conversions</depend>
   <depend>geometry_msgs</depend>
   <depend>minkindr</depend>
   <depend>tf2</depend>
-  <depend>tf_conversions</depend>
+  <depend>tf2_eigen</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
