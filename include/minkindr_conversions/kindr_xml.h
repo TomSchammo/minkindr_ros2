@@ -1,4 +1,10 @@
 #pragma once
+
+// kindr_xml.h is disabled in ROS2 - xmlrpcpp is not available
+// TODO Check out ROS2 parameter system instead for loading transformations or
+// https://github.com/bpwilcox/xmlrpcpp is supposed to be a port
+#if 0 // Disabled for ROS2
+
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 #include <kindr/minimal/quat-transformation.h>
@@ -52,3 +58,5 @@ void xmlRpcToKindr(XmlRpc::XmlRpcValue &xml_rpc,
 
 } // namespace minimal
 } // namespace kindr
+
+#endif // Disabled for ROS2
